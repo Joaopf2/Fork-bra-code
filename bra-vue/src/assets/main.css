@@ -1,0 +1,669 @@
+/* =========================================================
+   BRA – Brasileirão Analyst
+   Tokens e tema portados de bra-primefaces-theme.css (PrimeFaces Saga + overrides BRA)
+   ========================================================= */
+:root {
+  --bra-green: #01371a;
+  --bra-green-light: #025227;
+  --bra-gold: #d4af37;
+  --bra-bg: #f9fafb;
+  --bra-border: #e5e7eb;
+  --bra-muted: #6b7280;
+  --bra-text: #1f2937;
+  --bra-danger: #d32f2f;
+  --bra-focus: #2196f3; /* azul do tema Saga nos campos em foco */
+  --bra-focus-ring: #a6d5fa;
+  --bra-input-border: #ced4da;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bra-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--bra-text);
+  line-height: 1.5;
+}
+
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bra-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Barra superior ---------- */
+.bra-topbar {
+  background-color: var(--bra-green);
+  color: #fff;
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.bra-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.bra-brand-badge {
+  background-color: var(--bra-gold);
+  color: var(--bra-green);
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.bra-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.bra-nav-link {
+  color: #e5e7eb;
+  text-decoration: none;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bra-nav-link:hover {
+  background-color: var(--bra-green-light);
+  color: #fff;
+}
+
+.bra-nav-link.active {
+  background-color: var(--bra-gold);
+  color: var(--bra-green);
+  font-weight: 700;
+}
+
+.bra-topbar :focus-visible {
+  outline-color: var(--bra-gold);
+}
+
+.bra-container {
+  max-width: 1140px;
+  margin: 1.75rem auto;
+  padding: 0 1rem;
+}
+
+/* ---------- Grade de 12 colunas (substitui .ui-g do PrimeFaces) ---------- */
+.bra-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+.bra-grid + .bra-grid,
+.bra-grid + .bra-chances-panel {
+  margin-top: 0;
+}
+.col-12 {
+  grid-column-end: span 12;
+}
+@media (min-width: 768px) {
+  .md-2 { grid-column-end: span 2; }
+  .md-4 { grid-column-end: span 4; }
+  .md-5 { grid-column-end: span 5; }
+  .md-6 { grid-column-end: span 6; }
+  .md-7 { grid-column-end: span 7; }
+  .md-8 { grid-column-end: span 8; }
+  .md-off-2 { grid-column-start: 3; }
+  .md-off-3 { grid-column-start: 4; }
+}
+
+/* ---------- Card ---------- */
+.bra-card {
+  background: #fff;
+  border: 1px solid var(--bra-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 1.25rem 1.5rem;
+}
+.bra-card--espaco {
+  margin-bottom: 1.25rem;
+}
+.bra-card__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.bra-card__title--marca {
+  color: var(--bra-green);
+}
+.bra-card-heading {
+  margin: 0 0 0.5rem;
+  color: var(--bra-green);
+}
+.bra-card-lead {
+  color: var(--bra-muted);
+  margin: 0 0 1.5rem;
+}
+.bra-centro {
+  text-align: center;
+  margin: 0;
+}
+.bra-link-forte {
+  color: var(--bra-green);
+  font-weight: 700;
+}
+.bra-divider {
+  border: 0;
+  border-top: 1px solid var(--bra-border);
+  margin: 1.5rem 0;
+}
+
+/* ---------- Formulários ---------- */
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+.bra-label-filtro {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--bra-green);
+}
+.bra-field {
+  margin-bottom: 1rem;
+}
+.bra-field--grande {
+  margin-bottom: 1.5rem;
+}
+
+.bra-input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--bra-text);
+  background: #fff;
+  border: 1px solid var(--bra-input-border);
+  border-radius: 6px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.bra-input:hover {
+  border-color: var(--bra-focus);
+}
+.bra-input:focus {
+  outline: 0;
+  border-color: var(--bra-focus);
+  box-shadow: 0 0 0 0.2rem var(--bra-focus-ring);
+}
+.bra-input.is-invalid {
+  border-color: var(--bra-danger);
+}
+
+/* senha */
+.bra-password__campo {
+  position: relative;
+}
+.bra-password__campo .bra-input {
+  padding-right: 2.75rem;
+}
+.bra-password__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--bra-muted);
+  cursor: pointer;
+  border-radius: 0 6px 6px 0;
+}
+.bra-password__toggle:hover {
+  color: var(--bra-text);
+}
+.bra-password__forca {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--bra-muted);
+}
+.bra-password__barra {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bra-border);
+  overflow: hidden;
+  margin-bottom: 0.25rem;
+}
+.bra-password__barra span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--bra-danger);
+  transition: width 0.2s, background-color 0.2s;
+}
+.bra-password__forca[data-nivel='1'] .bra-password__barra span { width: 33%; }
+.bra-password__forca[data-nivel='2'] .bra-password__barra span { width: 66%; background: #f59e0b; }
+.bra-password__forca[data-nivel='3'] .bra-password__barra span { width: 100%; background: #22c55e; }
+
+/* select com filtro (p:selectOneMenu) */
+.bra-select {
+  position: relative;
+}
+.bra-select__gatilho {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  text-align: left;
+  color: var(--bra-text);
+  background: #fff;
+  border: 1px solid var(--bra-input-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.bra-select__gatilho:hover:not(:disabled) {
+  border-color: var(--bra-focus);
+}
+.bra-select.is-open .bra-select__gatilho,
+.bra-select__gatilho:focus-visible {
+  outline: 0;
+  border-color: var(--bra-focus);
+  box-shadow: 0 0 0 0.2rem var(--bra-focus-ring);
+}
+.bra-select.is-invalid .bra-select__gatilho {
+  border-color: var(--bra-danger);
+}
+.bra-select.is-disabled .bra-select__gatilho {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f3f4f6;
+}
+.bra-select__rotulo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bra-select__rotulo.is-placeholder {
+  color: var(--bra-muted);
+}
+.bra-select__gatilho .pi {
+  font-size: 0.8rem;
+  color: var(--bra-muted);
+}
+.bra-select__painel {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--bra-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+.bra-select__filtro {
+  position: relative;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--bra-border);
+}
+.bra-select__filtro .pi {
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--bra-muted);
+  font-size: 0.85rem;
+}
+.bra-select__filtro input {
+  width: 100%;
+  padding: 0.5rem 0.5rem 0.5rem 2rem;
+  font: inherit;
+  border: 1px solid var(--bra-input-border);
+  border-radius: 6px;
+}
+.bra-select__filtro input:focus {
+  outline: 0;
+  border-color: var(--bra-focus);
+  box-shadow: 0 0 0 0.15rem var(--bra-focus-ring);
+}
+.bra-select__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+  max-height: 15rem;
+  overflow-y: auto;
+}
+.bra-select__lista:focus {
+  outline: 0;
+}
+.bra-select__item {
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+.bra-select__item.is-ativo {
+  background: #e3f2fd;
+}
+.bra-select__item.is-selecionado {
+  font-weight: 700;
+  color: var(--bra-green);
+}
+.bra-select__vazio {
+  padding: 0.75rem 0.9rem;
+  color: var(--bra-muted);
+}
+
+/* ---------- Botões ---------- */
+.bra-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.bra-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.bra-btn--block {
+  width: 100%;
+}
+.bra-btn--primary {
+  background: var(--bra-green);
+  border-color: var(--bra-green);
+  color: #fff;
+}
+.bra-btn--primary:hover:not(:disabled) {
+  background: var(--bra-green-light);
+  border-color: var(--bra-green-light);
+}
+.bra-btn--danger {
+  background: var(--bra-danger);
+  border-color: var(--bra-danger);
+  color: #fff;
+}
+.bra-btn--danger:hover {
+  background: #b71c1c;
+  border-color: #b71c1c;
+}
+.bra-btn--danger-outline {
+  background: transparent;
+  border-color: var(--bra-danger);
+  color: var(--bra-danger);
+}
+.bra-btn--danger-outline:hover {
+  background: rgba(211, 47, 47, 0.08);
+}
+.bra-btn--flat {
+  background: transparent;
+  color: var(--bra-muted);
+}
+.bra-btn--flat:hover {
+  background: #f3f4f6;
+}
+.bra-btn--warning {
+  background: #fbc02d;
+  border-color: #fbc02d;
+  color: #212529;
+}
+.bra-btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+.bra-btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+.bra-acoes {
+  margin-top: 1.25rem;
+}
+
+/* ---------- Mensagens inline e toasts ---------- */
+.bra-messages {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.bra-message,
+.bra-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 6px;
+  border-left: 5px solid;
+}
+.bra-message--info, .bra-toast--info { background: #e3f2fd; border-color: #2196f3; color: #0d47a1; }
+.bra-message--success, .bra-toast--success { background: #e8f5e9; border-color: #43a047; color: #1b5e20; }
+.bra-message--warn, .bra-toast--warn { background: #fff8e1; border-color: #f9a825; color: #6d4c00; }
+.bra-message--error, .bra-toast--error { background: #ffebee; border-color: #e53935; color: #8e1b1b; }
+.bra-message > .pi, .bra-toast > .pi { margin-top: 0.15rem; }
+.bra-message__texto, .bra-toast__corpo { flex: 1; }
+.bra-toast__corpo { display: flex; flex-direction: column; gap: 0.15rem; }
+.bra-message__fechar {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0.15rem;
+  opacity: 0.7;
+}
+.bra-message__fechar:hover { opacity: 1; }
+
+.bra-toasts {
+  position: fixed;
+  top: 4.5rem;
+  right: 1rem;
+  z-index: 2000;
+  display: grid;
+  gap: 0.6rem;
+  width: min(24rem, calc(100vw - 2rem));
+}
+.bra-toast {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+.toast-enter-active, .toast-leave-active { transition: opacity 0.2s, transform 0.2s; }
+.toast-enter-from, .toast-leave-to { opacity: 0; transform: translateX(1.5rem); }
+
+/* ---------- Diálogo de confirmação ---------- */
+.bra-dialog-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(17, 24, 39, 0.5);
+}
+.bra-dialog {
+  width: min(380px, 100%);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+.bra-dialog__titulo {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-size: 1.15rem;
+  border-bottom: 1px solid var(--bra-border);
+}
+.bra-dialog__corpo {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+.bra-dialog__corpo .pi {
+  font-size: 1.75rem;
+  color: #f9a825;
+}
+.bra-dialog__corpo p {
+  margin: 0;
+}
+.bra-dialog__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0 1.25rem 1.25rem;
+}
+.dialog-enter-active, .dialog-leave-active { transition: opacity 0.15s; }
+.dialog-enter-from, .dialog-leave-to { opacity: 0; }
+
+/* ---------- Estatísticas ---------- */
+.bra-stat-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem 1.25rem;
+  margin: 0;
+}
+.bra-stat-list dt { margin: 0; }
+.bra-stat-list dd { margin: 0; font-weight: 700; }
+
+.bra-empty-box {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  background-color: #fff;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #64748b;
+  font-size: 1rem;
+}
+.bra-empty-box .pi {
+  display: block;
+  font-size: 2rem;
+  color: #94a3b8;
+  margin-bottom: 0.75rem;
+}
+
+.bra-athlete-banner {
+  background-color: var(--bra-green);
+  color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.bra-athlete-pos {
+  color: var(--bra-gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+}
+.bra-athlete-name {
+  margin: 0.25rem 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #fff;
+}
+.bra-athlete-meta {
+  color: #d1fae5;
+  font-size: 0.9rem;
+}
+
+.bra-vs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.5rem;
+  color: var(--bra-green);
+  font-size: 1.1rem;
+}
+
+/* ---------- Painel CHANCES DA PARTIDA ---------- */
+.bra-chances-panel {
+  background-color: var(--bra-green);
+  color: #fff;
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  margin-top: 1.25rem;
+}
+.bra-chances-title {
+  text-align: center;
+  color: var(--bra-gold);
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+.bra-chances-values {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.bra-chance-number {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fff;
+}
+.bra-chance-label {
+  font-size: 0.8rem;
+  color: #d1fae5;
+  margin-top: 0.2rem;
+}
+.bra-tri-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+.bra-tri-bar > div { transition: width 0.4s ease; }
+.bra-bar-a { background-color: #22c55e; }
+.bra-bar-draw { background-color: var(--bra-gold); }
+.bra-bar-b { background-color: #38bdf8; }
+
+/* ---------- Responsivo e movimento reduzido ---------- */
+@media (max-width: 767px) {
+  .bra-topbar { padding: 0.75rem 1rem; }
+  .bra-athlete-banner, .bra-chances-panel { padding: 1.25rem; }
+  .bra-vs { padding-bottom: 0; }
+  .bra-chances-values { font-size: 0.95rem; }
+  .bra-chance-number { font-size: 1.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
